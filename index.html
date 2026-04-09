@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Marine debris | Academic Vocabulary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+        }
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+        }
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            width: fit-content;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .brand-header i { color: #2c7da0; }
+        .brand-header span { font-weight: 700; color: #1f5068; }
+        .brand-header a { color: #1f5068; text-decoration: none; margin-left: 4px; }
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            border: 1px solid #eef2f8;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+        }
+        .section-title {
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            border-left: 3px solid #2c9c6e;
+            margin-bottom: 20px;
+        }
+        .blank-input {
+            display: inline-block;
+            width: 140px;
+            margin-left: 6px;
+        }
+        .blank-input input {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            text-align: center;
+        }
+        .blank-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+        }
+        .truefalse-group {
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            margin-bottom: 20px;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .mc-options {
+            margin-top: 12px;
+            margin-left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        .btn-submit:hover { background: #1f5e7e; }
+        .score-area {
+            background: white;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            padding: 5px 16px;
+            border-radius: 60px;
+            cursor: pointer;
+        }
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+        }
+        .explanation-box.show { display: block; }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+        .center-heading {
+            text-align: center;
+            font-weight: 700;
+            margin: 16px 0 12px 0;
+            color: #0b3b4f;
+        }
+        .bold-text {
+            font-weight: 700;
+            margin-top: 10px;
+            margin-bottom: 6px;
+        }
+        @media (max-width: 900px) {
+            .dashboard { flex-direction: column; }
+            .reading-panel, .quiz-panel { width: 100%; height: 50%; }
+            body { overflow: auto; height: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <span>IELTS VĂN THẮNG - Academic Hub</span>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook"></i> facebook.com/nvtielts</a>
+        </div>
+        <h1><i class="fas fa-water"></i> MARINE DEBRIS: SEPARATING MYTH FROM REALITY</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 27–40</span>
+        </div>
+        <p>Chelsea Rochman, an ecologist at the University of California, Davis, has been trying to answer a dismal question: Is everything terrible, or are things just very, very bad?</p>
+        <p>Rochman is a member of the National Center for Ecological Analysis and Synthesis’s marine-debris working group, a collection of scientists who study, among other things, the growing problem of marine debris, also known as ocean trash. Plenty of studies have sounded alarm bells about the state of marine debris; in a recent paper published in the journal Ecology, Rochman and her colleagues set out to determine how many of those perceived risks are real.</p>
+        <p>Often, Rochman says, scientists will end a paper by speculating about the broader impacts of what they’ve found. For example, a study could show that certain seabirds eat plastic bags, and go on to warn that whole bird populations are at risk of dying out. ‘But the truth was that nobody had yet tested those perceived threats,’ Rochman says. ‘There wasn’t a lot of information.’</p>
+        <p>Rochman and her colleagues examined more than a hundred papers on the impacts of marine debris that were published through 2013. Within each paper, they asked what threats scientists had studied – 366 perceived threats in all – and what they’d actually found.</p>
+        <p>In 83 percent of cases, the perceived dangers of ocean trash were proven true. In the remaining cases, the working group found the studies had weaknesses in design and content which affected the validity of their conclusions — they lacked a control group, for example, or used faulty statistics.</p>
+        <p>Strikingly, Rochman says, only one well-designed study failed to find the effect it was looking for, an investigation of mussels ingesting microscopic plastic bits. The plastic moved from the mussels’ stomachs to their bloodstreams, scientists found, and stayed there for weeks — but didn’t seem to stress out the shellfish.</p>
+        <p>While mussels may be fine eating trash, though, the analysis also gave a clearer picture of the many ways that ocean debris is bothersome.</p>
+        <p>Within the studies they looked at, most of the proven threats came from plastic debris, rather than other materials like metal or wood. Most of the dangers also involved large pieces of debris — animals getting entangled in trash, for example, or eating it and severely injuring themselves.</p>
+        <p>But a lot of ocean debris is ‘microplastic’, or pieces smaller than five millimeters. These may be ingredients used in cosmetics and toiletries, fibers shed by synthetic clothing in the wash, or eroded remnants of larger debris. Compared to the number of studies investigating large-scale debris, Rochman’s group found little research on the effects of these tiny bits. ‘There are a lot of open questions still for microplastic,’ Rochman says, though she notes that more papers on the subject have been published since 2013, the cutoff point for the group’s analysis.</p>
+        <p>There are also, she adds, a lot of open questions about the ways that ocean debris can lead to sea-creature death. Many studies have looked at how plastic affects an individual animal, or that animal’s tissues or cells, rather than whole populations. And in the lab, scientists often use higher concentrations of plastic than what’s really in the ocean. None of that tells us how many birds or fish or sea turtles could die from plastic pollution — or how deaths in one species could affect that animal’s predators, or the rest of the ecosystem.</p>
+        <p>‘We need to be asking more ecologically relevant questions,’ Rochman says. Usually, scientists don’t know exactly how disasters such as a tanker accidentally spilling its whole cargo of oil and polluting huge areas of the ocean will affect the environment until after they’ve happened. ‘We don’t ask the right questions early enough,’ she says. But if ecologists can understand how the slow-moving effect of ocean trash is damaging ecosystems, they might be able to prevent things from getting worse.</p>
+        <p>Asking the right questions can help policy makers, and the public, figure out where to focus their attention. The problems that look or sound most dramatic may not be the best places to start. For example, the name of the ‘Great Pacific Garbage Patch’ — a collection of marine debris in the northern Pacific Ocean — might conjure up a vast, floating trash island. In reality though, much of the debris is tiny or below the surface; a person could sail through the area without seeing any trash at all. A Dutch group called ‘The Ocean Cleanup’ is currently working on plans to put mechanical devices in the Pacific Garbage Patch and similar areas to suck up plastic. But a recent paper used simulations to show that strategically positioning the cleanup devices closer to shore would more effectively reduce pollution over the long term.</p>
+        <p>‘I think clearing up some of these misperceptions is really important,’ Rochman says. Among scientists as well as in the media, she says, ‘A lot of the images about strandings and entanglement and all of that cause the perception that plastic debris is killing everything in the ocean.’ Interrogating the existing scientific literature can help ecologists figure out which problems really need addressing, and which ones they’d be better off — like the mussels — absorbing and ignoring.</p>
+        <p class="footnote" style="font-size:0.7rem; color:#5f7e9a;">* Adapted from academic source on marine debris research</p>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ----- CORRECT ANSWERS -----
+    const correctAnswers = {
+        q27: "NOT GIVEN", q28: "NOT GIVEN", q29: "FALSE", q30: "TRUE",
+        q31: "FALSE", q32: "TRUE", q33: "NOT GIVEN",
+        q34: "large", q35: "microplastic", q36: "populations",
+        q37: "concentrations", q38: "predators", q39: "disasters",
+        q40: "A"
+    };
+
+    function isAnswerCorrect(qid, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        if (qid.startsWith('q') && qid.length === 3) {
+            let num = parseInt(qid.slice(1));
+            if (num >= 34 && num <= 39) {
+                return userVal.trim().toLowerCase() === correctAnswers[qid].toLowerCase();
+            }
+            if (num === 40) return userVal === correctAnswers[qid];
+            return userVal === correctAnswers[qid];
+        }
+        return false;
+    }
+
+    function getExplanation(qNum) {
+        const explanations = {
+            27: "Không có thông tin cho rằng Rochman và cộng sự là người đầu tiên nghiên cứu rác biển. → NOT GIVEN",
+            28: "Bài đọc chỉ lấy chim biển làm ví dụ, không khẳng định chúng là loài nguy cấp nhất. → NOT GIVEN",
+            29: "Đoạn 3: chưa ai kiểm chứng các mối đe dọa, do đó chưa thể khẳng định tuyệt chủng. → FALSE",
+            30: "Đoạn 4: Rochman phân tích 366 mối đe dọa từ rác biển. → TRUE",
+            31: "Đoạn 5: 83% trường hợp được chứng minh là đúng, chỉ 17% có thiết kế yếu. → FALSE",
+            32: "Đoạn 6: nghiên cứu về trai không tìm thấy tác hại như đã kỳ vọng → họ kỳ vọng có hại. → TRUE",
+            33: "Không có thông tin trai ăn nhựa do ưa thích hơn thức ăn tự nhiên. → NOT GIVEN",
+            34: "Đoạn 8: 'Most of the dangers also involved large pieces of debris' → large (mảnh lớn gây hại).",
+            35: "Đoạn 9: 'little research on the effects of these tiny bits' – microplastic, ví dụ từ sợi tổng hợp. → microplastic",
+            36: "Đoạn 10: 'rather than whole populations' → populations (quần thể).",
+            37: "Đoạn 10: 'scientists often use higher concentrations of plastic' → concentrations (nồng độ).",
+            38: "Đoạn 10: 'affect that animal's predators' → predators (động vật ăn thịt).",
+            39: "Đoạn 11: 'disasters such as a tanker spilling oil' → disasters (thảm họa).",
+            40: "Toàn bài tập trung đánh giá mối đe dọa thực sự từ rác biển → 'Assessing the threat of marine debris' là tiêu đề phù hợp nhất."
+        };
+        return explanations[qNum] || "Tham khảo bài đọc.";
+    }
+
+    let userAnswers = {
+        q27:"", q28:"", q29:"", q30:"", q31:"", q32:"", q33:"",
+        q34:"", q35:"", q36:"", q37:"", q38:"", q39:"", q40:""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // TFNG 27-33
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">📌 Questions 27–33</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> TRUE / FALSE / NOT GIVEN<br>
+                <strong>TRUE</strong> nếu thông tin đồng ý, <strong>FALSE</strong> nếu mâu thuẫn, <strong>NOT GIVEN</strong> nếu không có thông tin.
+            </div>`;
+        const stmts = {
+            27: "Rochman and her colleagues were the first people to research the problem of marine debris.",
+            28: "The creatures most in danger from ocean trash are certain seabirds.",
+            29: "The studies Rochman has reviewed have already proved that populations of some birds will soon become extinct.",
+            30: "Rochman analysed papers on the different kinds of danger caused by ocean trash.",
+            31: "Most of the research analysed by Rochman and her colleagues was badly designed.",
+            32: "One study examined by Rochman was expecting to find that mussels were harmed by eating plastic.",
+            33: "Some mussels choose to eat plastic in preference to their natural diet."
+        };
+        for (let i = 27; i <= 33; i++) {
+            tfHtml += `<div class="truefalse-group">
+                <div class="tf-question"><strong>${i}.</strong> ${stmts[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${userAnswers[`q${i}`] === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> TRUE</label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${userAnswers[`q${i}`] === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> FALSE</label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${userAnswers[`q${i}`] === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> NOT GIVEN</label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // Notes 34-39 với yêu cầu: "Findings related to marine debris" căn giữa, và bôi đậm dòng "Studies of marine debris found the biggest threats were"
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 34–39</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.
+            </div>
+            <div style="font-size:0.8rem; line-height:1.6;">
+                <div class="center-heading">Findings related to marine debris</div>
+                <div class="bold-text">Studies of marine debris found the biggest threats were</div>
+                <div style="margin-left: 20px;">
+                    • plastic (not metal or wood)<br>
+                    • bits of debris that were <span class="blank-input"><input type="text" id="inp-34" placeholder="34" ${submitted ? 'disabled' : ''} value="${userAnswers.q34}"></span> (harmful to animals)
+                </div>
+                <p style="margin-top: 12px;">There was little research into <span class="blank-input"><input type="text" id="inp-35" placeholder="35" ${submitted ? 'disabled' : ''} value="${userAnswers.q35}"></span> e.g. from synthetic fibres.</p>
+                <div class="bold-text" style="margin-top: 16px;">Drawbacks of the studies examined</div>
+                <div style="margin-left: 20px;">
+                    • most of them focused on individual animals, not entire <span class="blank-input"><input type="text" id="inp-36" placeholder="36" ${submitted ? 'disabled' : ''} value="${userAnswers.q36}"></span><br>
+                    • the <span class="blank-input"><input type="text" id="inp-37" placeholder="37" ${submitted ? 'disabled' : ''} value="${userAnswers.q37}"></span> of plastic used in the lab did not always reflect those in the ocean<br>
+                    • there was insufficient information on<br>
+                    &nbsp;&nbsp;&nbsp;- numbers of animals which could be affected<br>
+                    &nbsp;&nbsp;&nbsp;- the impact of a reduction in numbers on the <span class="blank-input"><input type="text" id="inp-38" placeholder="38" ${submitted ? 'disabled' : ''} value="${userAnswers.q38}"></span> of that species<br>
+                    &nbsp;&nbsp;&nbsp;- the impact on the ecosystem
+                </div>
+                <p style="margin-top: 12px;">Rochman says more information is needed on the possible impact of future <span class="blank-input"><input type="text" id="inp-39" placeholder="39" ${submitted ? 'disabled' : ''} value="${userAnswers.q39}"></span> (e.g. involving oil).</p>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+
+        // MCQ 40
+        let mcHtml = `<div class="quiz-card">
+            <div class="section-title">🎯 Question 40</div>
+            <div class="tf-question"><strong>40.</strong> What would be the best title for this passage?</div>
+            <div class="mc-options">
+                <label><input type="radio" name="mc40" value="A" ${userAnswers.q40 === "A" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>A.</strong> Assessing the threat of marine debris</label>
+                <label><input type="radio" name="mc40" value="B" ${userAnswers.q40 === "B" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>B.</strong> Marine debris: who is to blame?</label>
+                <label><input type="radio" name="mc40" value="C" ${userAnswers.q40 === "C" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>C.</strong> A new solution to the problem of marine debris</label>
+                <label><input type="radio" name="mc40" value="D" ${userAnswers.q40 === "D" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>D.</strong> Marine debris: the need for international action</label>
+            </div>
+            <div id="exp-40" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = tfHtml + notesHtml + mcHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            for (let i = 34; i <= 39; i++) {
+                let inp = document.getElementById(`inp-${i}`);
+                if (inp) inp.addEventListener('input', (e) => { userAnswers[`q${i}`] = e.target.value.trim(); });
+            }
+            for (let i = 27; i <= 33; i++) {
+                document.querySelectorAll(`input[name="tf${i}"]`).forEach(r => {
+                    r.addEventListener('change', (e) => { if(e.target.checked) userAnswers[`q${i}`] = e.target.value; });
+                });
+            }
+            document.querySelectorAll(`input[name="mc40"]`).forEach(r => {
+                r.addEventListener('change', (e) => { if(e.target.checked) userAnswers.q40 = e.target.value; });
+            });
+            document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        for (let i = 27; i <= 40; i++) {
+            if (i === 34 || i === 35 || i === 36 || i === 37 || i === 38 || i === 39 || i === 40) continue;
+            if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        for (let i = 34; i <= 39; i++) {
+            if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        if (isAnswerCorrect('q40', userAnswers.q40)) score++;
+        document.getElementById('scoreDisplay').innerText = `${score} / 14`;
+
+        // TFNG explanations
+        for (let i = 27; i <= 33; i++) {
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                let isCor = (userAnswers[`q${i}`] === correctAnswers[`q${i}`]);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Đúng' : '❌ Sai'}</strong><br>Đáp án của bạn: ${userAnswers[`q${i}`] || 'chưa chọn'} | Đáp án đúng: ${correctAnswers[`q${i}`]}<br><br><strong>📖 Giải thích:</strong> ${getExplanation(i)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        // MCQ explanation
+        let exp40 = document.getElementById('exp-40');
+        if (exp40) {
+            let isCor = (userAnswers.q40 === correctAnswers.q40);
+            exp40.innerHTML = `<strong>${isCor ? '✅ Đúng' : '❌ Sai'}</strong><br>Bạn chọn: ${userAnswers.q40 || 'chưa chọn'} | Đáp án đúng: ${correctAnswers.q40}<br><br><strong>📖 Giải thích:</strong> ${getExplanation(40)}`;
+            exp40.classList.add('show');
+        }
+        // Notes detailed explanation
+        let notesExpl = `<strong>📝 Kết quả câu 34–39:</strong><br>`;
+        for (let i = 34; i <= 39; i++) {
+            let userVal = userAnswers[`q${i}`] || "(trống)";
+            let correct = correctAnswers[`q${i}`];
+            let ok = isAnswerCorrect(`q${i}`, userAnswers[`q${i}`]);
+            notesExpl += `<div>${i}. "${userVal}" → ${ok ? '✓ Đúng' : '✗ Sai'} (Đáp án: ${correct})</div>`;
+            notesExpl += `<div class="word-detail">💡 ${getExplanation(i)}</div>`;
+        }
+        let notesDiv = document.getElementById('exp-notes');
+        if (notesDiv) {
+            notesDiv.innerHTML = notesExpl;
+            notesDiv.classList.add('show');
+        }
+
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        let submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q27:"", q28:"", q29:"", q30:"", q31:"", q32:"", q33:"",
+            q34:"", q35:"", q36:"", q37:"", q38:"", q39:"", q40:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 14";
+    }
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
