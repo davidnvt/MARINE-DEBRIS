@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IELTS Reading: Marine debris | Academic Practice</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR (giống thanh tiêu đề bài thi IELTS trên máy) ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: #d4002a;
+    }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .reading-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+
+    .reading-panel h1 {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .reading-panel p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+
+    .gap {
+        display: inline-block;
+        width: 96px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        text-indent: 0;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+    .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .notes-exp-title.show { display: block; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .hl-hint { font-size: 12px; color: #666; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .match-table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 4px; }
+    .match-table th, .match-table td { border: 1px solid #a0a0a0; padding: 7px 6px; text-align: center; vertical-align: middle; }
+    .match-table th { background: #f1f2ec; font-weight: 700; }
+    .match-table td:first-child, .match-table th:first-child { text-align: left; width: 58%; line-height: 1.5; }
+    .match-table td:first-child b { margin-right: 6px; }
+    .match-table td.cell { cursor: pointer; }
+    .match-table td.cell:hover { background: #f6f6f0; }
+    .match-table input { width: 16px; height: 16px; accent-color: #000; cursor: pointer; }
+    .match-table td.is-correct { background: #e9f6ec; outline: 2px solid #1e8e3e; outline-offset: -2px; }
+    .match-table td.is-wrong { background: #fdecee; }
+    .match-exp-title, .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .match-exp-title.show { display: block; }
+
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .mc-options { display: flex; flex-direction: column; gap: 2px; }
+    .mc-options label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 5px 8px; font-size: 15px; line-height: 1.5; cursor: pointer; width: fit-content;
+    }
+    .mc-options label:hover { background: #f1f2ec; }
+    .mc-options input { width: 16px; height: 16px; margin-top: 3px; accent-color: #000; flex-shrink: 0; }
+    .mc-options label b { min-width: 14px; }
+    .mc-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .mc-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+    .notes-box p { margin: 6px 0; }
+    .notes-box ul.sub { padding-left: 18px; }
+    .notes-box ul.sub li::before { content: "–"; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 14</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 3</strong><br>Read the text and answer questions 27–40.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <p>Chelsea Rochman, an ecologist at the University of California, Davis, has been trying to answer a dismal question: Is everything terrible, or are things just very, very bad?</p>
+        <p>Rochman is a member of the National Center for Ecological Analysis and Synthesis's marine-debris working group, a collection of scientists who study, among other things, the growing problem of marine debris, also known as ocean trash. Plenty of studies have sounded alarm bells about the state of marine debris; in a recent paper published in the journal Ecology, Rochman and her colleagues set out to determine how many of those perceived risks are real.</p>
+        <p>Often, Rochman says, scientists will end a paper by speculating about the broader impacts of what they've found. For example, a study could show that certain seabirds eat plastic bags, and go on to warn that whole bird populations are at risk of dying out. 'But the truth was that nobody had yet tested those perceived threats,' Rochman says. 'There wasn't a lot of information.'</p>
+        <p>Rochman and her colleagues examined more than a hundred papers on the impacts of marine debris that were published through 2013. Within each paper, they asked what threats scientists had studied – 366 perceived threats in all – and what they'd actually found.</p>
+        <p>In 83 percent of cases, the perceived dangers of ocean trash were proven true. In the remaining cases, the working group found the studies had weaknesses in design and content which affected the validity of their conclusions – they lacked a control group, for example, or used faulty statistics.</p>
+        <p>Strikingly, Rochman says, only one well-designed study failed to find the effect it was looking for, an investigation of mussels ingesting microscopic plastic bits. The plastic moved from the mussels' stomachs to their bloodstreams, scientists found, and stayed there for weeks – but didn't seem to stress out the shellfish.</p>
+        <p>While mussels may be fine eating trash, though, the analysis also gave a clearer picture of the many ways that ocean debris is bothersome.</p>
+        <p>Within the studies they looked at, most of the proven threats came from plastic debris, rather than other materials like metal or wood. Most of the dangers also involved large pieces of debris – animals getting entangled in trash, for example, or eating it and severely injuring themselves.</p>
+        <p>But a lot of ocean debris is 'microplastic', or pieces smaller than five millimeters. These may be ingredients used in cosmetics and toiletries, fibers shed by synthetic clothing in the wash, or eroded remnants of larger debris. Compared to the number of studies investigating large-scale debris, Rochman's group found little research on the effects of these tiny bits. 'There are a lot of open questions still for microplastic,' Rochman says, though she notes that more papers on the subject have been published since 2013, the cutoff point for the group's analysis.</p>
+        <p>There are also, she adds, a lot of open questions about the ways that ocean debris can lead to sea-creature death. Many studies have looked at how plastic affects an individual animal, or that animal's tissues or cells, rather than whole populations. And in the lab, scientists often use higher concentrations of plastic than what's really in the ocean. None of that tells us how many birds or fish or sea turtles could die from plastic pollution – or how deaths in one species could affect that animal's predators, or the rest of the ecosystem.</p>
+        <p>'We need to be asking more ecologically relevant questions,' Rochman says. Usually, scientists don't know exactly how disasters such as a tanker accidentally spilling its whole cargo of oil and polluting huge areas of the ocean will affect the environment until after they've happened. 'We don't ask the right questions early enough,' she says. But if ecologists can understand how the slow-moving effect of ocean trash is damaging ecosystems, they might be able to prevent things from getting worse.</p>
+        <p>Asking the right questions can help policy makers, and the public, figure out where to focus their attention. The problems that look or sound most dramatic may not be the best places to start. For example, the name of the 'Great Pacific Garbage Patch' – a collection of marine debris in the northern Pacific Ocean – might conjure up a vast, floating trash island. In reality though, much of the debris is tiny or below the surface; a person could sail through the area without seeing any trash at all. A Dutch group called 'The Ocean Cleanup' is currently working on plans to put mechanical devices in the Pacific Garbage Patch and similar areas to suck up plastic. But a recent paper used simulations to show that strategically positioning the cleanup devices closer to shore would more effectively reduce pollution over the long term.</p>
+        <p>'I think clearing up some of these misperceptions is really important,' Rochman says. Among scientists as well as in the media, she says, 'A lot of the images about strandings and entanglement and all of that cause the perception that plastic debris is killing everything in the ocean.' Interrogating the existing scientific literature can help ecologists figure out which problems really need addressing, and which ones they'd be better off – like the mussels – absorbing and ignoring.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 3</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q27: "FALSE", q28: "NOT GIVEN", q29: "FALSE", q30: "TRUE",
+        q31: "FALSE", q32: "TRUE", q33: "NOT GIVEN",
+        q34: ["large"], q35: ["microplastic", "microplastics"], q36: ["populations"],
+        q37: ["concentrations"], q38: ["predators"], q39: ["disasters"],
+        q40: "A"
+    };
+
+    const tfStatements = {
+        27: "Rochman and her colleagues were the first people to research the problem of marine debris.",
+        28: "The creatures most in danger from ocean trash are certain seabirds.",
+        29: "The studies Rochman has reviewed have already proved that populations of some birds will soon become extinct.",
+        30: "Rochman analysed papers on the different kinds of danger caused by ocean trash.",
+        31: "Most of the research analysed by Rochman and her colleagues was badly designed.",
+        32: "One study examined by Rochman was expecting to find that mussels were harmed by eating plastic.",
+        33: "Some mussels choose to eat plastic in preference to their natural diet."
+    };
+    const mc40 = {
+        A: "Assessing the threat of marine debris",
+        B: "Marine debris: who is to blame?",
+        C: "A new solution to the problem of marine debris",
+        D: "Marine debris: the need for international action"
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        27: {
+            kw: "the <b>first people</b> to research marine debris",
+            loc: "Đoạn 2, câu 2 và đoạn 4, câu 1",
+            quote: "<b>Plenty of studies have sounded alarm bells</b> about the state of marine debris; in a recent paper ... Rochman and her colleagues set out to determine how many of those perceived risks are real.",
+            vi: "Trước khi nhóm Rochman bắt tay vào làm, <b>đã có rất nhiều nghiên cứu</b> cảnh báo về rác biển. Đoạn 4 còn cho biết nhóm này đọc và đánh giá lại hơn 100 bài báo đã xuất bản tới năm 2013. Như vậy họ không thể là người <b>đầu tiên</b> nghiên cứu vấn đề này. Đáp án: <b>FALSE</b>.",
+            tip: "File gốc ghi đáp án câu này là NOT GIVEN. Tôi đã sửa thành FALSE vì bài có thông tin mâu thuẫn trực tiếp với \"the first people\"."
+        },
+        28: {
+            kw: "the creatures <b>most in danger</b>, certain <b>seabirds</b>",
+            loc: "Đoạn 3, câu 2",
+            quote: "<b>For example</b>, a study <b>could</b> show that certain seabirds eat plastic bags, and go on to warn that whole bird populations are at risk of dying out.",
+            vi: "Chim biển chỉ được nêu làm <b>ví dụ giả định</b> (\"For example ... could show\") để minh họa cách các nhà khoa học hay suy đoán. Bài không so sánh mức độ nguy hiểm giữa các loài, nên không có thông tin loài nào <b>nguy hiểm nhất</b>. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Dạng so sánh nhất (most, the best, the biggest) cần bài có so sánh rõ ràng. Nếu bài chỉ nhắc tới mà không so sánh thì thường là NOT GIVEN."
+        },
+        29: {
+            kw: "have <b>already proved</b>, will soon become <b>extinct</b>",
+            loc: "Đoạn 3, hai câu cuối",
+            quote: "'But the truth was that <b>nobody had yet tested</b> those perceived threats,' Rochman says. 'There wasn't a lot of information.'",
+            vi: "Đề nói các nghiên cứu <b>đã chứng minh</b> một số loài chim sắp tuyệt chủng. Nhưng Rochman nói những mối đe dọa đó (gồm cả cảnh báo chim sắp tuyệt chủng ở câu trước) <b>chưa ai kiểm chứng</b> và thông tin rất ít. \"already proved\" mâu thuẫn với \"nobody had yet tested\". Đáp án: <b>FALSE</b>.",
+            tip: "\"warn that ... are at risk\" (cảnh báo có nguy cơ) khác hẳn \"proved\" (đã chứng minh)."
+        },
+        30: {
+            kw: "<b>analysed papers</b> on the different kinds of <b>danger</b>",
+            loc: "Đoạn 4",
+            quote: "Rochman and her colleagues <b>examined more than a hundred papers on the impacts of marine debris</b>... Within each paper, they asked what <b>threats</b> scientists had studied – <b>366 perceived threats</b> in all...",
+            vi: "\"analysed\" = \"examined\", \"papers\" giữ nguyên, \"different kinds of danger\" = \"threats\" (366 mối đe dọa khác nhau). Thông tin trùng khớp. Đáp án: <b>TRUE</b>.",
+            tip: ""
+        },
+        31: {
+            kw: "<b>most</b> of the research was <b>badly designed</b>",
+            loc: "Đoạn 5",
+            quote: "In <b>83 percent</b> of cases, the perceived dangers of ocean trash were proven true. <b>In the remaining cases</b>, the working group found the studies had <b>weaknesses in design</b> and content...",
+            vi: "Chỉ phần còn lại, khoảng <b>17%</b>, mới có điểm yếu trong thiết kế. Phần lớn (83%) cho kết quả được chứng minh là đúng. \"Most ... badly designed\" mâu thuẫn với số liệu này. Đáp án: <b>FALSE</b>.",
+            tip: "Gặp số liệu phần trăm thì tính phần còn lại: 100% − 83% = 17%, là thiểu số, không phải \"most\"."
+        },
+        32: {
+            kw: "<b>expecting to find</b> that mussels were <b>harmed</b>",
+            loc: "Đoạn 6, câu 1–2",
+            quote: "Strikingly, Rochman says, only one well-designed study <b>failed to find the effect it was looking for</b>, an investigation of mussels ingesting microscopic plastic bits. ... but <b>didn't seem to stress out</b> the shellfish.",
+            vi: "\"the effect it was looking for\" (tác động mà nghiên cứu muốn tìm) chính là tác hại lên con trai. Nghiên cứu \"failed to find\" tác hại đó, nghĩa là ban đầu họ <b>kỳ vọng</b> sẽ thấy con trai bị hại. \"expecting to find\" = \"looking for\". Đáp án: <b>TRUE</b>.",
+            tip: "Kết quả là con trai không bị hại, nhưng đề hỏi về <b>kỳ vọng ban đầu</b> của nghiên cứu. Đừng nhầm kết quả với kỳ vọng."
+        },
+        33: {
+            kw: "<b>choose</b> to eat plastic <b>in preference to</b> their natural diet",
+            loc: "Đoạn 6–7",
+            quote: "...an investigation of mussels <b>ingesting</b> microscopic plastic bits. ... While mussels may be fine <b>eating trash</b>...",
+            vi: "Bài chỉ nói con trai <b>nuốt phải</b> hạt nhựa và có vẻ không sao. Bài không nói con trai <b>chủ động chọn</b> ăn nhựa hay <b>thích</b> nhựa hơn thức ăn tự nhiên. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "\"may be fine eating trash\" nói về việc không bị ảnh hưởng, không nói về sở thích."
+        },
+        34: {
+            kw: "biggest threats, bits of debris that were ___ (harmful to animals)",
+            loc: "Đoạn 8, câu 2",
+            quote: "Most of the dangers also involved <b>large</b> pieces of debris – animals getting entangled in trash, for example, or eating it and severely injuring themselves.",
+            vi: "\"biggest threats\" = \"most of the dangers\", \"bits\" = \"pieces\", \"harmful to animals\" = động vật bị mắc kẹt, bị thương nặng. Chỗ trống cần một tính từ mô tả kích thước mảnh rác. Đáp án: <b>large</b>.",
+            tip: "Gạch đầu dòng phía trên (\"plastic, not metal or wood\") ứng với câu 1 của đoạn 8. Ghi chú đi theo đúng thứ tự trong bài."
+        },
+        35: {
+            kw: "little research into ___ e.g. from <b>synthetic fibres</b>",
+            loc: "Đoạn 9, câu 1–3",
+            quote: "But a lot of ocean debris is '<b>microplastic</b>' ... These may be ingredients used in cosmetics and toiletries, <b>fibers shed by synthetic clothing</b> in the wash... Rochman's group found <b>little research</b> on the effects of these tiny bits.",
+            vi: "\"synthetic fibres\" = \"fibers shed by synthetic clothing\", là một nguồn của vi nhựa. \"little research\" giữ nguyên. Đối tượng ít được nghiên cứu là \"these tiny bits\", tức <b>microplastic</b>.",
+            tip: "Không chọn \"cosmetics\" hay \"toiletries\", vì đó chỉ là nguồn gốc khác của vi nhựa, không phải đối tượng nghiên cứu."
+        },
+        36: {
+            kw: "individual animals, <b>not entire</b> ___",
+            loc: "Đoạn 10, câu 2",
+            quote: "Many studies have looked at how plastic affects <b>an individual animal</b>, or that animal's tissues or cells, <b>rather than whole populations</b>.",
+            vi: "\"focused on\" = \"looked at\", \"not\" = \"rather than\", \"entire\" = \"whole\". Đáp án: <b>populations</b> (các quần thể).",
+            tip: "Phải viết số nhiều \"populations\" đúng như trong bài."
+        },
+        37: {
+            kw: "the ___ of plastic used <b>in the lab</b> did not always reflect those <b>in the ocean</b>",
+            loc: "Đoạn 10, câu 3",
+            quote: "And <b>in the lab</b>, scientists often use <b>higher concentrations</b> of plastic than what's really <b>in the ocean</b>.",
+            vi: "\"did not always reflect\" (không phản ánh đúng) ứng với \"higher ... than what's really in the ocean\" (cao hơn thực tế). Chỗ trống đứng sau \"the\" và trước \"of plastic\", nên cần danh từ: <b>concentrations</b> (nồng độ).",
+            tip: "Chữ \"those\" trong câu ghi chú thay cho danh từ số nhiều ở chỗ trống, nên viết \"concentrations\" (có s)."
+        },
+        38: {
+            kw: "impact of a <b>reduction in numbers</b> on the ___ of that species",
+            loc: "Đoạn 10, câu cuối",
+            quote: "None of that tells us how many birds or fish or sea turtles could die from plastic pollution – or how <b>deaths in one species</b> could affect <b>that animal's predators</b>, or the rest of the ecosystem.",
+            vi: "Ba gạch đầu dòng nhỏ ứng với ba ý trong câu: số lượng động vật có thể chết, ảnh hưởng tới <b>kẻ săn mồi</b> của loài đó, và ảnh hưởng tới hệ sinh thái. \"reduction in numbers\" = \"deaths in one species\", \"that species\" = \"that animal's\". Đáp án: <b>predators</b>.",
+            tip: ""
+        },
+        39: {
+            kw: "possible impact of future ___ (e.g. involving <b>oil</b>)",
+            loc: "Đoạn 11, câu 2",
+            quote: "Usually, scientists don't know exactly how <b>disasters</b> such as a tanker accidentally spilling its whole cargo of <b>oil</b> ... will affect the environment until after they've happened.",
+            vi: "\"e.g. involving oil\" ứng với \"such as a tanker ... spilling ... oil\". Từ đứng trước \"such as\" là danh từ chung bao quát ví dụ đó: <b>disasters</b> (thảm họa).",
+            tip: "Bẫy: \"tanker\" hay \"oil\". \"oil\" đã có trong ngoặc, còn \"tanker\" (tàu chở dầu) chỉ là phương tiện, không phải sự kiện có thể gây tác động."
+        },
+        40: {
+            loc: "Toàn bài, đặc biệt đoạn 2 và đoạn cuối",
+            quote: "...Rochman and her colleagues <b>set out to determine how many of those perceived risks are real</b>. ... Interrogating the existing scientific literature can help ecologists <b>figure out which problems really need addressing</b>...",
+            vi: "Cả bài xoay quanh việc nhóm Rochman <b>đánh giá</b> xem các mối đe dọa được cho là do rác biển gây ra có thật hay không: kiểm tra 366 mối đe dọa, chỉ ra điểm yếu của các nghiên cứu, những câu hỏi còn bỏ ngỏ, và các ngộ nhận cần làm rõ. \"Assessing the threat\" bao quát đúng ý chính. Đáp án: <b>A</b>.",
+            opts: {
+                A: "\"Assessing\" (đánh giá) = \"determine how many of those perceived risks are real\". Đây là mục đích xuyên suốt cả bài.",
+                B: "Bài không quy trách nhiệm cho ai gây ra rác biển.",
+                C: "\"The Ocean Cleanup\" và việc đặt thiết bị gần bờ chỉ là ví dụ nhỏ ở đoạn 12, không phải chủ đề chính.",
+                D: "Bài không nhắc tới hợp tác hay hành động quốc tế."
+            },
+            tip: "Chọn tiêu đề thì phải chọn ý bao quát <b>toàn bài</b>. Các phương án sai thường chỉ đúng với một đoạn nhỏ (như C) hoặc không có trong bài."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 27; n <= 40; n++) u['q' + n] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isGap = n => n >= 34 && n <= 39;
+
+    function isCorrect(n) {
+        const v = user['q' + n];
+        if (!v) return false;
+        if (isGap(n)) return CORRECT['q' + n].includes(v.trim().toLowerCase().replace(/\s+/g, ' '));
+        return v === CORRECT['q' + n];
+    }
+    const correctText = n => isGap(n) ? CORRECT['q' + n][0] : CORRECT['q' + n];
+
+    function gap(n) {
+        return `<input type="text" class="gap" id="inp-${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${submitted ? 'disabled' : ''}>`;
+    }
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const yours = user['q' + n] || "(bỏ trống)";
+        let h = `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${esc(yours)}</u> | Đáp án: <u>${correctText(n)}</u></div>
+            ${e.kw ? `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>` : ''}
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${L === CORRECT['q' + n] ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    function radioItem(n, stmt, values, labelFn) {
+        const sel = user['q' + n], dis = submitted ? 'disabled' : '';
+        return `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${stmt}</div>
+                <div class="tf-options">
+                    ${values.map(v => `<label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${labelFn(v)}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+    }
+
+    function renderQuiz() {
+        let html = `
+        <div class="q-block" id="block-tf">
+            <h2>Questions 27–33</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in the reading passage?</p>
+                <p>In boxes 27–33 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 27; n <= 33; n++) html += radioItem(n, tfStatements[n], ["TRUE", "FALSE", "NOT GIVEN"], v => v);
+        html += `</div>
+
+        <div class="q-block" id="block-notes">
+            <h2>Questions 34–39</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 34–39 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>Findings related to marine debris</h3>
+                <h4>Studies of marine debris found the biggest threats were</h4>
+                <ul>
+                    <li>plastic (not metal or wood)</li>
+                    <li id="q-34">bits of debris that were ${gap(34)} (harmful to animals)</li>
+                </ul>
+                <p id="q-35">There was little research into ${gap(35)}, e.g. from synthetic fibres.</p>
+                <h4>Drawbacks of the studies examined</h4>
+                <ul>
+                    <li id="q-36">most of them focused on individual animals, not entire ${gap(36)}</li>
+                    <li id="q-37">the ${gap(37)} of plastic used in the lab did not always reflect those in the ocean</li>
+                    <li>there was insufficient information on
+                        <ul class="sub">
+                            <li>numbers of animals which could be affected</li>
+                            <li id="q-38">the impact of a reduction in numbers on the ${gap(38)} of that species</li>
+                            <li>the impact on the ecosystem</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p id="q-39">Rochman says more information is needed on the possible impact of future ${gap(39)} (e.g. involving oil).</p>
+            </div>
+            <div class="notes-exp-title" id="notesExpTitle">Giải thích chi tiết câu 34–39</div>
+            ${[34, 35, 36, 37, 38, 39].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>
+
+        <div class="q-block" id="block-mc">
+            <h2>Question 40</h2>
+            <div class="q-instr"><p>Choose the correct letter, <b>A, B, C</b> or <b>D</b>.</p><p>Write the correct letter in box 40 on your answer sheet.</p></div>
+            ${radioItem(40, "What would be the best title for this passage?", ["A", "B", "C", "D"], v => `<b>${v}</b>&nbsp; ${mc40[v]}`)}
+        </div>
+        <button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${submitted ? 'disabled' : ''}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        for (let n = 34; n <= 39; n++) {
+            document.getElementById(`inp-${n}`).addEventListener('input', e => { user['q' + n] = e.target.value.trim(); updateNav(); });
+        }
+        for (const n of [27, 28, 29, 30, 31, 32, 33, 40]) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user['q' + n] = e.target.value;
+                updateNav();
+            }));
+        }
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 3</span>`;
+        for (let n = 27; n <= 40; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const el = document.getElementById(`q-${n}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inp = document.getElementById(`inp-${n}`);
+            if (inp && !submitted) setTimeout(() => inp.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 27; n <= 40; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (user['q' + n]) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const blanks = Object.values(user).filter(v => !v).length;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 27; n <= 40; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (isGap(n)) {
+                document.getElementById(`inp-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            } else {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            }
+        }
+        document.getElementById('notesExpTitle').classList.add('show');
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 14`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/14 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 14";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
